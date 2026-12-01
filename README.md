@@ -52,6 +52,13 @@ commit. The maintainer sets it on this repository after the impact review; until
 is `success`, the PR can't merge. A status belongs to one commit, so a push,
 including an update from `main`, needs a new review.
 
+**A security check** is part of the maintainer's review for changes to:
+
+- **`schema/`**, which defines what `cg` accepts as an index entry and an extension manifest, and so what installs. It gets the manifest and schema checks: contribution points that run without the user typing a command; schema changes that loosen what installs; refs pinned to a tag or commit.
+- **Workflows**, if any are added under `.github/`. They get the workflow checks: triggers that run with secrets or a write token on untrusted refs, and no checkout of a PR's head under them; explicit, minimal `permissions:`; untrusted event fields never interpolated into `run:`; secrets kept out of logs, artifacts and caches; job names that collide with required checks (`impact-review` above all). A major-version action tag is acceptable; a new third-party action, or a change of an action's owner, gets the scrutiny.
+
+Findings are named by class and fix, never as a reproduction. A change that only adds or edits entries in `index.json` gets no security check: its review is the impact review, and the [Trust model](#trust-model) below stands.
+
 Differences from `cg-extensions`:
 
 - no `specs/` folder: the issue's agreement comment is the spec;
