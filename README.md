@@ -66,12 +66,15 @@ including an update from `main`, needs a new review.
   above all). A major-version action tag is acceptable; a new third-party action, or a
   change of an action's owner, gets the who-owns-it check: who owns the action and
   where it comes from.
-- **An entry edit that changes `repo`, `path` or `manifestUrl` to a different owner.**
-  It gets the same who-owns-it check: who owns the new source and where it comes from.
+- **Entries whose source moves to a different owner**: a change that points an existing
+  or previously listed `name` at a different owner (a different account or host) through
+  its `repo`, `path` or `manifestUrl`. Removing an entry and adding the same `name` back
+  under another owner counts as one such change. It gets the same who-owns-it check: who
+  owns the new source and where it comes from.
 
-Findings are named by class and fix, never as a reproduction. Any other change that only
-adds, edits or removes entries in `index.json` gets no security check: its review is the
-impact review, and the [Trust model](#trust-model) below stands.
+Findings are named by class and fix, never as a reproduction. Any other change that
+only adds, edits or removes entries in `index.json` gets no security check: its review
+is the impact review, and the [Trust model](#trust-model) below stands.
 
 Differences from `cg-extensions`:
 
@@ -83,8 +86,8 @@ Differences from `cg-extensions`:
 
 ## Trust model
 
-The registry is curated by PR. The review of an entry (the impact review) doesn't vet
-an extension's code or its owner, beyond the who-owns-it check when an entry's source
-moves to a different owner. Consigliere v1 does **not** sign or verify
+The registry is curated by PR. The review of an entry (the impact review) doesn't
+vet an extension's code or its owner, beyond the who-owns-it check when an entry's
+source moves to a different owner. Consigliere v1 does **not** sign or verify
 extensions — installing one runs its contributions against your workspace.
 Install only extensions you trust.
