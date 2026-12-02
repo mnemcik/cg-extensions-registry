@@ -54,10 +54,24 @@ including an update from `main`, needs a new review.
 
 **A security check** is part of the maintainer's review for changes to:
 
-- **`schema/`**, which defines what `cg` accepts as an index entry and an extension manifest, and so what installs. It gets the manifest and schema checks: contribution points that run without the user typing a command; schema changes that loosen what installs; refs pinned to a tag or commit.
-- **Workflows**, if any are added under `.github/`. They get the workflow checks: triggers that run with secrets or a write token on untrusted refs, and no checkout of a PR's head under them; explicit, minimal `permissions:`; untrusted event fields never interpolated into `run:`; secrets kept out of logs, artifacts and caches; job names that collide with required checks (`impact-review` above all). A major-version action tag is acceptable; a new third-party action, or a change of an action's owner, gets the scrutiny: who owns the action and where it comes from.
+- **`schema/`**, which describes what an index entry and an extension manifest may
+  contain, and so what installs. It gets the manifest and schema checks: contribution
+  points that run without the user typing a command, and schema changes that loosen
+  what installs.
+- **Workflows**, if any are added under `.github/`. They get the workflow checks:
+  triggers that run with secrets or a write token on untrusted refs, and no checkout of
+  a PR's head under them; explicit, minimal `permissions:` per workflow or job;
+  untrusted event fields never interpolated into `run:`; secrets kept out of logs,
+  artifacts and caches; job names that collide with required checks (`impact-review`
+  above all). A major-version action tag is acceptable; a new third-party action, or a
+  change of an action's owner, gets the who-owns-it check: who owns the action and
+  where it comes from.
+- **An entry edit that changes `repo`, `path` or `manifestUrl` to a different owner.**
+  It gets the same who-owns-it check: who owns the new source and where it comes from.
 
-Findings are named by class and fix, never as a reproduction. A change that only adds, edits or removes entries in `index.json` gets no security check: its review is the impact review, and the [Trust model](#trust-model) below stands.
+Findings are named by class and fix, never as a reproduction. Any other change that only
+adds, edits or removes entries in `index.json` gets no security check: its review is the
+impact review, and the [Trust model](#trust-model) below stands.
 
 Differences from `cg-extensions`:
 
@@ -69,6 +83,8 @@ Differences from `cg-extensions`:
 
 ## Trust model
 
-The registry is curated by PR. Consigliere v1 does **not** sign or verify
+The registry is curated by PR. The review of an entry (the impact review) doesn't vet
+an extension's code or its owner, beyond the who-owns-it check when an entry's source
+moves to a different owner. Consigliere v1 does **not** sign or verify
 extensions — installing one runs its contributions against your workspace.
 Install only extensions you trust.
