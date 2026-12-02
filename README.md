@@ -52,6 +52,30 @@ commit. The maintainer sets it on this repository after the impact review; until
 is `success`, the PR can't merge. A status belongs to one commit, so a push,
 including an update from `main`, needs a new review.
 
+**A security check** is part of the maintainer's review for changes to:
+
+- **`schema/`**, which describes what an index entry and an extension manifest may
+  contain, and so what installs. It gets the manifest and schema checks: contribution
+  points that run without the user typing a command, and schema changes that loosen
+  what installs.
+- **Workflows**, if any are added under `.github/`. They get the workflow checks:
+  triggers that run with secrets or a write token on untrusted refs, and no checkout of
+  a PR's head under them; explicit, minimal `permissions:` per workflow or job;
+  untrusted event fields never interpolated into `run:`; secrets kept out of logs,
+  artifacts and caches; job names that collide with required checks (`impact-review`
+  above all). A major-version action tag is acceptable; a new third-party action, or a
+  change of an action's owner, gets the who-owns-it check: who owns the action and
+  where it comes from.
+- **Entries whose source moves to a different owner**: a change that points an existing
+  or previously listed `name` at a different owner (a different account or host) through
+  its `repo`, `path` or `manifestUrl`. Removing an entry and adding the same `name` back
+  under another owner counts as one such change. It gets the same who-owns-it check: who
+  owns the new source and where it comes from.
+
+Findings are named by class and fix, never as a reproduction. Any other change that
+only adds, edits or removes entries in `index.json` gets no security check: its review
+is the impact review, and the [Trust model](#trust-model) below stands.
+
 Differences from `cg-extensions`:
 
 - no `specs/` folder: the issue's agreement comment is the spec;
@@ -62,6 +86,8 @@ Differences from `cg-extensions`:
 
 ## Trust model
 
-The registry is curated by PR. Consigliere v1 does **not** sign or verify
+The registry is curated by PR. The review of an entry (the impact review) doesn't
+vet an extension's code or its owner, beyond the who-owns-it check when an entry's
+source moves to a different owner. Consigliere v1 does **not** sign or verify
 extensions — installing one runs its contributions against your workspace.
 Install only extensions you trust.
