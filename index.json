@@ -89,6 +89,14 @@
       "path": "github-digest",
       "latestVersion": "0.3.1",
       "manifestUrl": "https://raw.githubusercontent.com/mnemcik/cg-extensions/main/github-digest/cg-extension.json"
+    },
+    {
+      "name": "reminders",
+      "description": "Dated reminders, one-off or recurring: one schema-checked file per reminder written through cg remind, an agenda of what is due when a session starts, and cg remind start to open a session for one; a pre-commit lint keeps invalid files out (cg 2.0+)",
+      "repo": "https://github.com/mnemcik/cg-extensions",
+      "path": "reminders",
+      "latestVersion": "0.2.0",
+      "manifestUrl": "https://raw.githubusercontent.com/mnemcik/cg-extensions/main/reminders/cg-extension.json"
     }
   ]
 }
