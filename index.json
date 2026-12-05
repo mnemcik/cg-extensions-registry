@@ -97,6 +97,14 @@
       "path": "reminders",
       "latestVersion": "0.3.0",
       "manifestUrl": "https://raw.githubusercontent.com/mnemcik/cg-extensions/main/reminders/cg-extension.json"
+    },
+    {
+      "name": "session-overview",
+      "description": "One view of the workspace's sessions grouped by who acts next: cg overview joins cg's session badges with Claude Code's own session status and lists sessions waiting on you, whose turn ended, still working, ended, claims without a session, and paused projects; read-only, no hooks (cg 2.2+)",
+      "repo": "https://github.com/mnemcik/cg-extensions",
+      "path": "session-overview",
+      "latestVersion": "0.1.0",
+      "manifestUrl": "https://raw.githubusercontent.com/mnemcik/cg-extensions/main/session-overview/cg-extension.json"
     }
   ]
 }
