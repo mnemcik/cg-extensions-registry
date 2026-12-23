@@ -48,7 +48,8 @@ filed in [cg-extensions](https://github.com/mnemcik/cg-extensions/issues), so a
 registry PR says `Fixes mnemcik/cg-extensions#NNN`.
 
 Here the required check is **`impact-review`**, a commit status on the PR's head
-commit. The maintainer sets it on this repository after the impact review; until it
+commit. The maintainer sets it on this repository after the impact review, through a
+GitHub App of their own; branch protection accepts it from no other source. Until it
 is `success`, the PR can't merge. A status belongs to one commit, so a push,
 including an update from `main`, needs a new review.
 
