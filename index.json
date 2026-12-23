@@ -105,6 +105,14 @@
       "path": "session-overview",
       "latestVersion": "0.1.0",
       "manifestUrl": "https://raw.githubusercontent.com/mnemcik/cg-extensions/main/session-overview/cg-extension.json"
+    },
+    {
+      "name": "notifier",
+      "description": "Sends the day's due reminders to a phone once a day, through ntfy or any webhook: the notifier side of cg/reminders' notify interface (cg notify send), and cg notify run for a scheduler you set up, which delivers once a day and then sends a sign of life, so a monitoring service can warn when the runs stop; no hooks, nothing runs by itself (cg 2.0+, cg/reminders 0.3.0+)",
+      "repo": "https://github.com/mnemcik/cg-extensions",
+      "path": "notifier",
+      "latestVersion": "0.1.0",
+      "manifestUrl": "https://raw.githubusercontent.com/mnemcik/cg-extensions/main/notifier/cg-extension.json"
     }
   ]
 }
