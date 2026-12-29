@@ -113,6 +113,14 @@
       "path": "notifier",
       "latestVersion": "0.1.2",
       "manifestUrl": "https://raw.githubusercontent.com/mnemcik/cg-extensions/main/notifier/cg-extension.json"
+    },
+    {
+      "name": "cg-usage",
+      "description": "What a Claude Code session used and where the tokens went: cg usage session reads the session's local logs and prints its cost at API prices, how full its context got, how its output splits into thinking, text and tool calls, and up to four findings, such as a cache rewritten after a long pause; read-only, no hooks, no network (cg 2.2+)",
+      "repo": "https://github.com/mnemcik/cg-extensions",
+      "path": "cg-usage",
+      "latestVersion": "0.1.0",
+      "manifestUrl": "https://raw.githubusercontent.com/mnemcik/cg-extensions/main/cg-usage/cg-extension.json"
     }
   ]
 }
